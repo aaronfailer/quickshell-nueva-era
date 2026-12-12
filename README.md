@@ -36,5 +36,7 @@ Reiniciá sesión Hyprland o ejecutá `quickshell`.
 
 ## Notas
 
-- `live-wallpaper.sh` usa `mpvpaper` y rutas de video/monitor; ajustá las variables al inicio del script (`VIDEO`, `SUN_VIDEO`, `MOON_VIDEO`, `MONITOR`, `MPVPAPER`) según tu equipo.
+- El instalador crea `local.conf` automáticamente (monitor detectado + rutas por defecto) y ajusta rutas al usuario actual. No hace falta editar scripts a mano.
+- Para live wallpaper, colocá tus videos en `~/Videos/Wallpapers/` o ajustá rutas en `local.conf`.
+- Si falta `mpvpaper` o los videos, el shell igual funciona (solo se desactiva el live wallpaper).
 - Algunos scripts (stream/Sunshine/Tailscale) son opcionales: solo funcionan si instalás esos servicios.

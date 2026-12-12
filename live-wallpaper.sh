@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Live wallpaper vinculado a "nueva-era": muestra el video en DP-1 solo
+# Live wallpaper vinculado a "nueva-era": muestra el video en un monitor
 # mientras corre Quickshell con este perfil. Al volver a la config default,
-# mpvpaper se detiene y reaparece el jpg estatico de hyprpaper.
+# mpvpaper se detiene y reaparece el wallpaper estático de hyprpaper.
 # Lo lanza TopHub.qml (Component.onCompleted) con Quickshell.execDetached.
 #
 # Subcomandos (usados por WallpaperBridge / WallpaperTransition):
@@ -11,13 +11,10 @@
 
 set -u
 
-VIDEO="/home/aaronfailer/Descargas/monochrome-midnight-horizon-stars-moewalls-com.mp4"
-SUN_VIDEO="/home/aaronfailer/Descargas/green-tree-moewalls-com.mp4"
-MOON_VIDEO="/home/aaronfailer/Descargas/peaceful-meadow-moewalls-com.mp4"
-MPVPAPER="/home/aaronfailer/.local/bin/mpvpaper"
-PROFILE_DIR="/home/aaronfailer/.config/quickshell-nueva-era"
-MONITOR="DP-1"
-LOGDIR="/tmp/opencode/nueva-era"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck disable=SC1091
+. "$SCRIPT_DIR/scripts/profile-env.sh"
+
 LOCK="$LOGDIR/live-wallpaper.lock"
 PIDFILE="$LOGDIR/live-wallpaper.mpvpaper.pid"
 SOCKET="$LOGDIR/mpvpaper.sock"
@@ -26,10 +23,6 @@ LOG="$LOGDIR/wallpaper.log"
 
 mkdir -p "$LOGDIR"
 log() { printf '%s %s\n' "$(date '+%F %T')" "$*" >> "$LOG"; }
-
-export WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}"
-export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
-export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}"
 
 # ---------------------------------------------------------------------------
 # Comandos en caliente. No toman el lock: pueden correr mientras el manager

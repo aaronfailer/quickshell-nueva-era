@@ -7,7 +7,9 @@
 
 set -u
 
-PROFILE_DIR="/home/aaronfailer/.config/quickshell-nueva-era"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck disable=SC1091
+. "$SCRIPT_DIR/scripts/profile-env.sh"
 LOGDIR="/tmp/opencode/nueva-era"
 LOCK="$LOGDIR/window-mode.lock"
 STATE="$LOGDIR/window-mode.state"
